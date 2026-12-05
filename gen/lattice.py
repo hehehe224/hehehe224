@@ -5,7 +5,7 @@ dimension climbs to 768 (ML-KEM-768) and the lattice drowns in noise."""
 import hashlib, math, os, random, subprocess, sys, datetime
 
 W, H, T = 1200, 500, 16.0
-OX, OY = 560, 330
+OX, OY = 600, 392
 INK, DIM, CY = "#e8ebef", "#3b424b", "#5ff0ff"
 
 def head():
@@ -22,8 +22,8 @@ R = random.Random(seed)
 th = math.radians(R.uniform(-14, 14))
 def rot(v):
     return (v[0]*math.cos(th) - v[1]*math.sin(th), v[0]*math.sin(th) + v[1]*math.cos(th))
-g1 = rot((R.uniform(56, 62), 0.0))
-g2 = rot((R.uniform(14, 24), -R.uniform(52, 58)))
+g1 = rot((R.uniform(96, 104), 0.0))
+g2 = rot((R.uniform(24, 38), -R.uniform(88, 96)))
 add = lambda a, b: (a[0]+b[0], a[1]+b[1])
 sub = lambda a, b: (a[0]-b[0], a[1]-b[1])
 mul = lambda k, a: (k*a[0], k*a[1])
@@ -51,7 +51,7 @@ def up(v):
     return v if v[1] <= 0 else (-v[0], -v[1])
 
 def fits(v):
-    return abs(v[0]) < 500 and -290 < v[1] <= 0 and nrm(v) > 170
+    return abs(v[0]) < 540 and -335 < v[1] <= 0 and nrm(v) > 230
 
 # bad unimodular basis: long, nearly parallel vectors that still fit on screen
 cands = []
@@ -63,11 +63,11 @@ for a in range(-9, 10):
                 p, q = up(comb(a, b)), up(comb(c, d))
                 if not (fits(p) and fits(q)): continue
                 sm = add(p, q)
-                if abs(sm[0]) > 540 or sm[1] < -300: continue
+                if abs(sm[0]) > 580 or sm[1] < -372: continue
                 ang = math.degrees(math.acos(max(-1, min(1, dot(p, q)/(nrm(p)*nrm(q))))))
                 if ang < 2.5 or ang > 177.5: continue
                 st = gauss(p, q)
-                if 3 <= len(st) <= 6 and max(nrm(st[-1][0]), nrm(st[-1][1])) < 100:
+                if 3 <= len(st) <= 6 and max(nrm(st[-1][0]), nrm(st[-1][1])) < 160:
                     cands.append((min(ang, 180-ang), st))
 if not cands:
     sys.exit("no basis")
@@ -85,13 +85,19 @@ def babai(B, t):
 
 # target: bad basis rounding lands far away, good basis gets the true nearest point
 for _ in range(5000):
-    t = (R.uniform(-300, 380), R.uniform(-250, -40))
+    t = (R.uniform(-430, 470), R.uniform(-330, -70))
     wrong, right = babai(b_bad, t), babai(b_good, t)
-    if nrm(sub(wrong, t)) > 200 and 14 < nrm(sub(right, t)) < 28 \
-       and abs(wrong[0]) < 480 and -300 < wrong[1] < 60:
+    if nrm(sub(wrong, t)) > 240 and 26 < nrm(sub(right, t)) < 46 \
+       and abs(wrong[0]) < 540 and -360 < wrong[1] < -20:
         break
 
 P = lambda v: (OX + v[0], OY + v[1])
+_sp = [P((0, 0)), P(t), P(b_bad[0]), P(b_bad[1]), P(right)]
+SX = sum(p[0] for p in _sp)/len(_sp); SY = sum(p[1] for p in _sp)/len(_sp)
+def shade(x, y):
+    k = math.exp(-((x-SX)**2 + (y-SY)**2)/(400**2))
+    lo, hi = (0x3a, 0x41, 0x4a), (0xc2, 0xcb, 0xd4)
+    return "#%02x%02x%02x" % tuple(int(l + (h-l)*k) for l, h in zip(lo, hi))
 f = lambda x: f"{x:.1f}"
 
 # lattice points covering the canvas
@@ -108,35 +114,40 @@ o(f'<svg width="{W}" height="{H}" viewBox="0 0 {W} {H}" xmlns="http://www.w3.org
 o('<defs>')
 o(f'<radialGradient id="vg" cx="50%" cy="47%" r="62%"><stop offset="0" stop-color="#fff"/><stop offset=".62" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>')
 o(f'<mask id="m"><rect width="{W}" height="{H}" fill="url(#vg)"/></mask>')
-o(f'<linearGradient id="fl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#07080a" stop-opacity=".95"/><stop offset=".16" stop-color="#07080a" stop-opacity="0"/><stop offset=".62" stop-color="#07080a" stop-opacity="0"/><stop offset="1" stop-color="#07080a" stop-opacity=".95"/></linearGradient>')
+o(f'<linearGradient id="fl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#07080a" stop-opacity=".98"/><stop offset=".13" stop-color="#07080a" stop-opacity=".9"/><stop offset=".24" stop-color="#07080a" stop-opacity="0"/><stop offset=".62" stop-color="#07080a" stop-opacity="0"/><stop offset="1" stop-color="#07080a" stop-opacity=".95"/></linearGradient>')
 o(f'<marker id="ah" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 1L9 5L0 9z" fill="{INK}"/></marker>')
 o(f'<marker id="ahc" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 1L9 5L0 9z" fill="{CY}"/></marker>')
 o('<filter id="gl" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>')
+o(f'<radialGradient id="sg" cx="{SX/W:.3f}" cy="{SY/H:.3f}" r="45%"><stop offset="0" stop-color="{CY}" stop-opacity=".09"/><stop offset="1" stop-color="{CY}" stop-opacity="0"/></radialGradient>')
 o('<style>')
 o('text{font-family:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;white-space:pre}')
-o(f'.d{{fill:#6a737e;animation:dz {T}s linear infinite}}')
+o(f'.d{{animation:dz {T}s linear infinite}}')
 # noise ramps up as the dimension counter climbs (55% -> 80%)
+SW = ('translate(var(--x),var(--y))', 'translate(calc(var(--y)*-1),var(--x))',
+      'translate(calc(var(--x)*-1),calc(var(--y)*-1))', 'translate(var(--y),calc(var(--x)*-1))')
 o('@keyframes dz{0%,55%{transform:translate(0,0);opacity:1}'
-  '80%{transform:translate(var(--x),var(--y));opacity:.75}'
-  '94%{transform:translate(var(--x),var(--y));opacity:.75}'
-  '99%{transform:translate(var(--x),var(--y));opacity:0}100%{transform:translate(0,0);opacity:0}}')
-o(f'.z{{fill:#6a737e;opacity:0;animation:zz {T}s linear infinite}}')
-o('@keyframes zz{0%,58%{opacity:0}80%,94%{opacity:.75}99%,100%{opacity:0}}')
+  f'80%{{transform:{SW[0]};opacity:.8}}83%{{transform:{SW[1]}}}86%{{transform:{SW[2]}}}89%{{transform:{SW[3]}}}92%,94%{{transform:{SW[0]};opacity:.8}}'
+  '97%,100%{transform:translate(0,0);opacity:1}}')
+o(f'.z{{opacity:0;animation:zz {T}s linear infinite}}')
+o('@keyframes zz{0%,58%{opacity:0;transform:translate(0,0)}'
+  f'80%{{opacity:.7;transform:{SW[0]}}}83%{{transform:{SW[1]}}}86%{{transform:{SW[2]}}}89%{{transform:{SW[3]}}}92%,94%{{opacity:.7;transform:{SW[0]}}}97%,100%{{opacity:0;transform:translate(0,0)}}}}')
 o(f'.lbl{{fill:#6b737d;font-size:15px;letter-spacing:1.5px}}')
 o(f'.st{{fill:{INK};font-size:19px;opacity:0;animation:{T}s steps(1) infinite}}')
 o(f'.n{{fill:{INK};font-size:34px;font-weight:600;opacity:0;animation:{T}s steps(1) infinite}}')
-o(f'.in{{animation:fi {T}s linear infinite}}@keyframes fi{{0%{{opacity:0}}3%,95%{{opacity:1}}99%,100%{{opacity:0}}}}')
+o(f'.in{{animation:fi {T}s linear infinite}}@keyframes fi{{0%,100%{{opacity:1}}}}')
 o(f'.cur{{fill:{CY};animation:bl 1.1s steps(1) infinite}}@keyframes bl{{50%{{opacity:0}}}}')
 o('</style></defs>')
 o(f'<rect width="{W}" height="{H}" rx="14" fill="#07080a"/>')
+o(f'<rect width="{W}" height="{H}" rx="14" fill="url(#sg)"/>')
 
 # lattice + noise
 o('<g mask="url(#m)" class="in">')
 for (x, y) in sorted(pts):
-    dx, dy = R.gauss(0, 24), R.gauss(0, 24)
-    o(f'<circle class="d" cx="{x}" cy="{y}" r="2.6" style="--x:{dx:.1f}px;--y:{dy:.1f}px"/>')
-for _ in range(int(len(pts)*2.2)):
-    o(f'<circle class="z" cx="{R.uniform(0,W):.1f}" cy="{R.uniform(0,H):.1f}" r="2.6"/>')
+    dx, dy = R.gauss(0, 30), R.gauss(0, 30)
+    o(f'<circle class="d" cx="{x}" cy="{y}" r="3.3" style="fill:{shade(x, y)};--x:{dx:.1f}px;--y:{dy:.1f}px"/>')
+for _ in range(int(len(pts)*3.2)):
+    zx, zy = R.uniform(0, W), R.uniform(0, H)
+    o(f'<circle class="z" cx="{zx:.1f}" cy="{zy:.1f}" r="2.6" style="fill:{shade(zx, zy)};--x:{R.gauss(0, 9):.1f}px;--y:{R.gauss(0, 9):.1f}px"/>')
 o('</g>')
 
 # timeline (seconds)
@@ -150,12 +161,12 @@ def kt(sec):
 
 # arrows + fundamental parallelogram, SMIL keyed through every reduction step
 n = len(steps)
-times = [0.0] + [t_red0 + (t_red1-t_red0)*k/(n-1) for k in range(n)] + [T]
-seqs = [steps[0]] + steps + [steps[-1]]
+times = [0.0, 0.8] + [t_red0 + (t_red1-t_red0)*k/(n-1) for k in range(n)] + [T]
+seqs = [((0.0, 0.0), (0.0, 0.0)), steps[0]] + steps + [steps[-1]]
 # hold, then move, hold between steps
 kts, vals = [], []
 for k, (tm, st) in enumerate(zip(times, seqs)):
-    if 0 < k < len(times)-1 and k > 1:
+    if 0 < k < len(times)-1 and k > 2:
         kts.append(kt(tm - (t_red1-t_red0)/(n-1)*0.45)); vals.append(seqs[k-1])
     kts.append(kt(tm)); vals.append(st)
 # dedupe monotonic
@@ -185,9 +196,10 @@ for k, st in enumerate(steps[:-1]):
     g0 = kt(ts)
     for v in st:
         x, y = P(v)
-        o(f'<line x1="{OX}" y1="{OY}" x2="{f(x)}" y2="{f(y)}" stroke="{INK}" stroke-opacity=".16" stroke-width="1" stroke-dasharray="2 4" opacity="0">'
+        o(f'<line x1="{OX}" y1="{OY}" x2="{f(x)}" y2="{f(y)}" stroke="{CY}" stroke-opacity=".38" stroke-width="1.2" stroke-dasharray="3 5" opacity="0">'
           f'<animate attributeName="opacity" dur="{T}s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;{g0:.4f};{g0+0.01:.4f};{kt(t_fade):.4f};1"/></line>')
-o(f'<circle cx="{OX}" cy="{OY}" r="4.5" fill="{INK}"/>')
+o(f'<circle cx="{OX}" cy="{OY}" r="4.5" fill="none" stroke="{CY}" stroke-width="1.5"><animate attributeName="r" dur="{T}s" repeatCount="indefinite" values="4;90;90" keyTimes="0;{kt(1.3):.4f};1"/><animate attributeName="stroke-opacity" dur="{T}s" repeatCount="indefinite" values=".9;0;0" keyTimes="0;{kt(1.3):.4f};1"/></circle>')
+o(f'<circle cx="{OX}" cy="{OY}" r="5" fill="{INK}"/>')
 
 # wrong guess (bad basis): dashed line + crossed ring
 tx, ty = P(t); wx, wy = P(wrong); rx, ry = P(right)
@@ -227,15 +239,15 @@ def window(cls, x, y, txt, s, e, extra=""):
 
 dims = [2, 4, 8, 16, 32, 64, 128, 256, 512, 768]
 ds, de = t_fade + 0.2, 12.9
-bounds = [0.0, ds] + [ds + (de-ds)*k/(len(dims)-1) for k in range(1, len(dims)-1)] + [de, T-0.6]
+bounds = [0.0, ds] + [ds + (de-ds)*k/(len(dims)-1) for k in range(1, len(dims)-1)] + [de, T]
 for k, dm in enumerate(dims):
-    window("n", 44, H-80, f"dim {dm}", bounds[k] if k else 0.0, bounds[k+1] if k < len(dims)-1 else T-0.6)
+    window("n", 44, H-80, f"dim {dm}", bounds[k] if k else 0.0, bounds[k+1] if k < len(dims)-1 else T)
 lines = [
     (0.0, t_red0 - 0.1, "long basis. wrong answer."),
     (t_red0 - 0.1, t_found, "reducing…"),
     (t_found, t_fade + 0.2, "short basis. found it."),
     (t_fade + 0.2, de, "adding dimensions…"),
-    (de, T - 0.6, "768 dims, noisy. Shor doesn't help."),
+    (de, T, "768 dims, noisy. Shor doesn't help."),
 ]
 for s, e, txt in lines:
     window("st", 44, H-42, txt, s, e)
