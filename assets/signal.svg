@@ -21,14 +21,13 @@
   <rect width="1200" height="320" fill="url(#scan)"/>
   <rect class="line" width="1200" height="38" fill="#ffffff" opacity=".04"/>
   <text x="40" y="44" class="dim">[ SIGNAL ENCRYPTED ]</text>
-  <text x="1160" y="44" class="dim" text-anchor="end">LOC: NULL · ID: REDACTED</text>
+  <text x="1160" y="44" class="dim" text-anchor="end">PGP 4E55 4C4C 0000</text>
   <g text-anchor="middle">
-    <text x="600" y="200" class="big" fill="#ffffff" opacity=".18" filter="url(#blur)">x_x</text>
-    <text x="600" y="200" class="big r" fill="#ff2e4d" opacity=".75">x_x</text>
-    <text x="600" y="200" class="big c" fill="#22e6ff" opacity=".75">x_x</text>
-    <text x="600" y="200" class="big" fill="#f2f2f2">x_x</text>
+    <text x="600" y="215" class="big" fill="#ffffff" opacity=".18" filter="url(#blur)">x_x</text>
+    <text x="600" y="215" class="big r" fill="#ff2e4d" opacity=".75">x_x</text>
+    <text x="600" y="215" class="big c" fill="#22e6ff" opacity=".75">x_x</text>
+    <text x="600" y="215" class="big" fill="#f2f2f2">x_x</text>
   </g>
-  <text x="600" y="262" text-anchor="middle" fill="#8a8a8a" font-size="22" letter-spacing="8">&gt; building after dark<tspan class="cur" fill="#f2f2f2">_</tspan></text>
   <text x="40" y="298" class="dim">0x4E554C4C</text>
-  <text x="1160" y="298" class="dim" text-anchor="end">// no face · no name · just ships</text>
+  <text x="1160" y="298" class="dim" text-anchor="end">last seen: —</text>
 </svg>

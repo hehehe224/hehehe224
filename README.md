@@ -3,20 +3,12 @@
 </p>
 
 ```console
-$ whoami
-x_x
-
-$ cat ./status
-> identity ....... [REDACTED]
-> location ....... null
-> online ......... after dark
-> building ....... native apps · sharp interfaces · quiet systems
-
-$ ls ~/stack
-swift  typescript  react  node  python
-
-$ echo $MOTTO
-"no face. no name. just ships."
+$ finger x_x
+Login: x_x                      Name: ████████
+Directory: /dev/null            Shell: /bin/zsh
+Never logged in.
+No mail.
+No Plan.
 ```
 
-<p align="center"><sub>▓▒░ transmission ends ░▒▓</sub></p>
+<sub>swift · typescript · react · node · python</sub>
