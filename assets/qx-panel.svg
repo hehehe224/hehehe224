@@ -1,0 +1,20 @@
+<svg width="1200" height="300" viewBox="0 0 1200 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="session">
+<defs><style>
+  text{font-family:ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,monospace;font-size:17px}
+  .k{fill:#5f5f5f;letter-spacing:2px;font-size:13px}.v{fill:#ededed}.n{fill:#4d4d4d}.a{fill:#22e6ff}
+  .row{opacity:0;animation:in .4s ease-out forwards}
+  .r1{animation-delay:.2s}.r2{animation-delay:.6s}.r3{animation-delay:1s}.r4{animation-delay:1.4s}.r5{animation-delay:1.9s}
+  @keyframes in{from{opacity:0;transform:translateX(-6px)}to{opacity:1;transform:none}}
+  .blink{animation:bl 1s steps(1) infinite}@keyframes bl{50%{opacity:0}}
+</style></defs>
+<rect x=".5" y=".5" width="1199" height="299" rx="10" fill="#070707" stroke="#222"/>
+<path d="M0 44H1200" stroke="#1b1b1b"/>
+<circle cx="26" cy="22" r="5" fill="#2a2a2a"/><circle cx="44" cy="22" r="5" fill="#2a2a2a"/><circle cx="62" cy="22" r="5" fill="#2a2a2a"/>
+<text x="600" y="27" text-anchor="middle" class="k">SESSION // POST-QUANTUM</text>
+<g class="row r1"><text x="48" y="92" class="k">KEX</text><text x="190" y="92" class="v">mlkem768x25519-sha256</text><text x="1152" y="92" class="n" text-anchor="end">hybrid · lattice + curve</text></g>
+<g class="row r2"><text x="48" y="132" class="k">SIG</text><text x="190" y="132" class="v">ML-DSA-87</text><text x="1152" y="132" class="n" text-anchor="end">FIPS 204</text></g>
+<g class="row r3"><text x="48" y="172" class="k">USER</text><rect x="190" y="157" width="128" height="20" fill="#ededed"/><text x="1152" y="172" class="n" text-anchor="end">redacted</text></g>
+<g class="row r4"><text x="48" y="212" class="k">STATE</text><text x="190" y="212" class="v">|ψ⟩ = (|online⟩ + |offline⟩) / √2</text><text x="1152" y="212" class="n" text-anchor="end">don't measure</text></g>
+<path d="M48 240H1152" stroke="#1b1b1b"/>
+<g class="row r5"><text x="48" y="274" class="k">STACK</text><text x="190" y="274" class="v" style="font-size:15px">swift  ·  typescript  ·  react  ·  node  ·  python</text><text x="1152" y="274" class="a" text-anchor="end">● connected<tspan class="blink">_</tspan></text></g>
+</svg>
