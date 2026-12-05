@@ -2,7 +2,7 @@
   <defs>
     <pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="#ffffff" opacity=".035"/></pattern>
     <radialGradient id="glow" cx="50%" cy="50%" r="60%"><stop offset="0" stop-color="#1a1a1a"/><stop offset="1" stop-color="#050505"/></radialGradient>
-    <filter id="blur"><feGaussianBlur stdDeviation="6"/></filter>
+    <pattern id="lat" width="28" height="28" patternUnits="userSpaceOnUse" patternTransform="skewX(-18)"><circle cx="2" cy="2" r="1.2" fill="#fff" opacity=".07"/></pattern><filter id="blur"><feGaussianBlur stdDeviation="6"/></filter>
     <style>
       text{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
       .big{font-size:132px;font-weight:700;letter-spacing:6px}
@@ -18,16 +18,16 @@
     </style>
   </defs>
   <rect width="1200" height="320" fill="url(#glow)"/>
-  <rect width="1200" height="320" fill="url(#scan)"/>
+  <rect width="1200" height="320" fill="url(#lat)"/><rect width="1200" height="320" fill="url(#scan)"/>
   <rect class="line" width="1200" height="38" fill="#ffffff" opacity=".04"/>
-  <text x="40" y="44" class="dim">[ SIGNAL ENCRYPTED ]</text>
-  <text x="1160" y="44" class="dim" text-anchor="end">PGP 4E55 4C4C 0000</text>
+  <text x="40" y="44" class="dim">ML-KEM-1024 · FIPS 203</text>
+  <text x="1160" y="44" class="dim" text-anchor="end">|ψ⟩ = |online⟩ + |offline⟩</text>
   <g text-anchor="middle">
     <text x="600" y="215" class="big" fill="#ffffff" opacity=".18" filter="url(#blur)">x_x</text>
     <text x="600" y="215" class="big r" fill="#ff2e4d" opacity=".75">x_x</text>
     <text x="600" y="215" class="big c" fill="#22e6ff" opacity=".75">x_x</text>
     <text x="600" y="215" class="big" fill="#f2f2f2">x_x</text>
   </g>
-  <text x="40" y="298" class="dim">0x4E554C4C</text>
-  <text x="1160" y="298" class="dim" text-anchor="end">last seen: —</text>
+  <text x="40" y="298" class="dim">RSA-2048 ░░ deprecated</text>
+  <text x="1160" y="298" class="dim" text-anchor="end">harvest now, decrypt never</text>
 </svg>

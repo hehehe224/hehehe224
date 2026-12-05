@@ -3,12 +3,14 @@
 </p>
 
 ```console
-$ finger x_x
-Login: x_x                      Name: ████████
-Directory: /dev/null            Shell: /bin/zsh
-Never logged in.
-No mail.
-No Plan.
+$ ssh x_x@github.com -v
+kex ........ mlkem768x25519-sha256      # post-quantum hybrid
+sig ........ ML-DSA-87                  # FIPS 204
+user ....... ████████
+
+$ cat status
+|ψ⟩ = (|online⟩ + |offline⟩) / √2
+# don't measure.
 ```
 
 <sub>swift · typescript · react · node · python</sub>
