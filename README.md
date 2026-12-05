@@ -1,10 +1,22 @@
-### 嗨，我是 lena 👋
+<p align="center">
+  <img src="assets/signal.svg" alt="x_x" width="100%">
+</p>
 
-平时写代码、做产品，偶尔为了一个按钮的圆角改到凌晨三点。
+```console
+$ whoami
+x_x
 
-- 🔭 最近在做：几个自己的 app，还有一些开发者小工具
-- 🌱 在学：更顺滑的动效和 iOS 设计
-- 💬 可以找我聊：前端、Swift、产品体验
-- ☕ 冷知识：一杯咖啡能写完一个 feature（有时候要两杯）
+$ cat ./status
+> identity ....... [REDACTED]
+> location ....... null
+> online ......... after dark
+> building ....... native apps · sharp interfaces · quiet systems
 
-`swift` `typescript` `react` `node` `python`
+$ ls ~/stack
+swift  typescript  react  node  python
+
+$ echo $MOTTO
+"no face. no name. just ships."
+```
+
+<p align="center"><sub>▓▒░ transmission ends ░▒▓</sub></p>

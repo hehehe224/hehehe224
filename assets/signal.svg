@@ -1,0 +1,34 @@
+<svg width="1200" height="320" viewBox="0 0 1200 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="x_x // signal">
+  <defs>
+    <pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="#ffffff" opacity=".035"/></pattern>
+    <radialGradient id="glow" cx="50%" cy="50%" r="60%"><stop offset="0" stop-color="#1a1a1a"/><stop offset="1" stop-color="#050505"/></radialGradient>
+    <filter id="blur"><feGaussianBlur stdDeviation="6"/></filter>
+    <style>
+      text{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+      .big{font-size:132px;font-weight:700;letter-spacing:6px}
+      .cur{animation:b 1.1s steps(1) infinite}
+      .r{animation:gr 3.2s steps(1) infinite}
+      .c{animation:gc 3.2s steps(1) infinite}
+      .line{animation:sw 5s linear infinite}
+      .dim{fill:#5c5c5c;font-size:17px;letter-spacing:3px}
+      @keyframes b{50%{opacity:0}}
+      @keyframes gr{0%,90%,100%{transform:translate(0,0)}92%{transform:translate(-7px,2px)}95%{transform:translate(5px,-3px)}}
+      @keyframes gc{0%,90%,100%{transform:translate(0,0)}92%{transform:translate(7px,-2px)}95%{transform:translate(-5px,3px)}}
+      @keyframes sw{from{transform:translateY(-40px)}to{transform:translateY(360px)}}
+    </style>
+  </defs>
+  <rect width="1200" height="320" fill="url(#glow)"/>
+  <rect width="1200" height="320" fill="url(#scan)"/>
+  <rect class="line" width="1200" height="38" fill="#ffffff" opacity=".04"/>
+  <text x="40" y="44" class="dim">[ SIGNAL ENCRYPTED ]</text>
+  <text x="1160" y="44" class="dim" text-anchor="end">LOC: NULL · ID: REDACTED</text>
+  <g text-anchor="middle">
+    <text x="600" y="200" class="big" fill="#ffffff" opacity=".18" filter="url(#blur)">x_x</text>
+    <text x="600" y="200" class="big r" fill="#ff2e4d" opacity=".75">x_x</text>
+    <text x="600" y="200" class="big c" fill="#22e6ff" opacity=".75">x_x</text>
+    <text x="600" y="200" class="big" fill="#f2f2f2">x_x</text>
+  </g>
+  <text x="600" y="262" text-anchor="middle" fill="#8a8a8a" font-size="22" letter-spacing="8">&gt; building after dark<tspan class="cur" fill="#f2f2f2">_</tspan></text>
+  <text x="40" y="298" class="dim">0x4E554C4C</text>
+  <text x="1160" y="298" class="dim" text-anchor="end">// no face · no name · just ships</text>
+</svg>
